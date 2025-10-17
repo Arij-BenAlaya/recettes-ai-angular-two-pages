@@ -1,0 +1,52 @@
+<div class="card" *ngIf="!state.lastResponse(); else content">
+  <div>Aucun résultat. Utilise le formulaire.</div>
+  <button class="btn" (click)="back()" style="margin-top:10px">↩ Retour</button>
+</div>
+
+<ng-template #content>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 style="margin:0">Résultats</h2>
+      <button class="btn" (click)="back()">Modifier la requête</button>
+    </div>
+    <hr class="soft">
+    <div class="grid grid-3">
+      <div>
+        <h3>Simple ({{state.lastResponse()!.simple.time_minutes}} min)</h3>
+        <strong>{{state.lastResponse()!.simple.title}}</strong>
+        <div>Ingrédients</div>
+        <ul><li *ngFor="let x of state.lastResponse()!.simple.ingredients">{{x}}</li></ul>
+        <div>Étapes</div>
+        <ol><li *ngFor="let x of state.lastResponse()!.simple.steps">{{x}}</li></ol>
+        <div>Rationale</div>
+        <p>{{state.lastResponse()!.simple.rationale}}</p>
+      </div>
+      <div>
+        <h3>Creative ({{state.lastResponse()!.creative.time_minutes}} min)</h3>
+        <strong>{{state.lastResponse()!.creative.title}}</strong>
+        <div>Ingrédients</div>
+        <ul><li *ngFor="let x of state.lastResponse()!.creative.ingredients">{{x}}</li></ul>
+        <div>Étapes</div>
+        <ol><li *ngFor="let x of state.lastResponse()!.creative.steps">{{x}}</li></ol>
+        <div>Rationale</div>
+        <p>{{state.lastResponse()!.creative.rationale}}</p>
+      </div>
+      <div>
+        <h3>Express ({{state.lastResponse()!.express.time_minutes}} min)</h3>
+        <strong>{{state.lastResponse()!.express.title}}</strong>
+        <div>Ingrédients</div>
+        <ul><li *ngFor="let x of state.lastResponse()!.express.ingredients">{{x}}</li></ul>
+        <div>Étapes</div>
+        <ol><li *ngFor="let x of state.lastResponse()!.express.steps">{{x}}</li></ol>
+        <div>Rationale</div>
+        <p>{{state.lastResponse()!.express.rationale}}</p>
+      </div>
+    </div>
+
+    <h3>Substitutions</h3>
+    <pre>{{ state.lastResponse()!.substitutions | json }}</pre>
+
+    <h3>Warnings</h3>
+    <ul><li *ngFor="let w of state.lastResponse()!.warnings">{{w}}</li></ul>
+  </div>
+</ng-template>

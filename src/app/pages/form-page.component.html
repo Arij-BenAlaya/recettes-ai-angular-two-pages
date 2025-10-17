@@ -1,0 +1,56 @@
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <div>
+      <span class="badge">status: {{state.health()?.status || '...'}}</span>
+      <span class="badge">provider: {{state.health()?.provider}}</span>
+      <span class="badge">model: {{state.health()?.model}}</span>
+      <span class="badge" *ngIf="state.health()?.ollama">ollama: {{state.health()?.ollama}}</span>
+    </div>
+    <button class="btn" (click)="warmup()">Pré‑chauffer</button>
+  </div>
+</div>
+
+<div class="card">
+  <form [formGroup]="form" (ngSubmit)="submit()" class="grid">
+    <div class="grid grid-2">
+      <div>
+        <label>Ingrédients (séparés par virgule ou retour ligne)</label>
+        <textarea rows="4" formControlName="ingredientsText" placeholder="poulet, citron"></textarea>
+      </div>
+      <div>
+        <label>Matériel (optionnel)</label>
+        <textarea rows="4" formControlName="materielText" placeholder="poêle, four"></textarea>
+      </div>
+    </div>
+
+    <div class="grid grid-3">
+      <div>
+        <label>Contraintes</label>
+        <div>
+          <label style="margin-right:8px" *ngFor="let c of contraintesOptions">
+            <input type="checkbox"
+                   [checked]="form.value.contraintes?.includes(c) || false"
+                   (change)="toggleConstraint(c, $any($event.target).checked)"> {{c}}
+          </label>
+        </div>
+      </div>
+      <div>
+        <label>Objectif nutritionnel</label>
+        <input type="text" formControlName="objectif_nutritionnel" placeholder="riche en protéines, pauvre en sel...">
+      </div>
+      <div>
+        <label>Temps max (min)</label>
+        <input type="number" min="1" formControlName="temps_max">
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;align-items:center">
+      <div style="max-width:160px">
+        <label>Langue</label>
+        <select formControlName="langue"><option>fr</option><option>en</option></select>
+      </div>
+      <div style="flex:1"></div>
+      <button class="btn" type="submit" [disabled]="loading()">Générer ➜</button>
+    </div>
+  </form>
+</div>
